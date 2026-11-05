@@ -5,7 +5,7 @@ import ProductCard from "./ProductCard";
 import Classes from "./Product.module.css";
 
 function Product() {
-  const [Products, setProducts] = useState([]);
+  const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -24,18 +24,28 @@ function Product() {
   }, []);
 
   return (
-    <>
+    <section className={Classes.products_section}>
+      <div className={Classes.section_header}>
+        <div>
+          <h2>Recommended for you</h2>
+          <p>Curated picks from our most popular products</p>
+        </div>
+      </div>
+
       {isLoading ? (
         <Loader />
       ) : (
-        <section className={Classes.products_container}>
-          {Products.map((singleProduct) => {
-            return <ProductCard renderAdd={true} product={singleProduct} key={singleProduct.id}  />
-          })
-        }
-        </section>
+        <div className={Classes.products_container}>
+          {products.map((singleProduct) => (
+            <ProductCard
+              renderAdd={true}
+              product={singleProduct}
+              key={singleProduct.id}
+            />
+          ))}
+        </div>
       )}
-    </>
+    </section>
   );
 }
 

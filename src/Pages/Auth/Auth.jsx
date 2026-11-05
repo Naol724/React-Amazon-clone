@@ -1,10 +1,10 @@
-import React, { useState, useContext } from 'react'
+import React, { useState, useContext, useEffect } from 'react'
 import Classes from './Signup.module.css'
-import {Link, useNavigate, useLocation } from 'react-router-dom'
-import {auth} from '../../Utility/firebase'
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword }from 'firebase/auth'
-import {ClipLoader} from 'react-spinners'
-import {DataContext} from "../../Components/DataProvider/DataProvider"
+import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { auth, googleProvider } from '../../Utility/firebase'
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
+import { ClipLoader } from 'react-spinners'
+import { DataContext } from "../../Components/DataProvider/DataProvider"
 import { Type } from '../../Utility/action.Type';
 
 // import LayOut from '../../Components/LayOut/LayOut';
@@ -22,9 +22,30 @@ function Auth() {
     const navigate = useNavigate();
     const navStateDate = useLocation();
 
-    const authHandler = async(e) =>{
+    // Scroll to top when component mounts
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
+
+    const googleSignIn = async () => {
+        setError('');
+        setLoading({ signIn: true, signUp: false });
+        signInWithPopup(auth, googleProvider)
+            .then((userInfo) => {
+                dispatch({ type: Type.SET_USER, user: userInfo.user });
+                setLoading({ signIn: false, signUp: false });
+                navigate(navStateDate?.state?.redirect || '/');
+            })
+            .catch((err) => {
+                setError(err.message);
+                setLoading({ signIn: false, signUp: false });
+            });
+    };
+
+    const authHandler = async(e, mode) =>{
     e.preventDefault();
-    if (e.target.name === 'signIn'){
+    const authMode = mode || e.target.name;
+    if (authMode === 'signIn'){
 
         setLoading({ signIn: true, signUp: false });
         signInWithEmailAndPassword(auth, email, password)
@@ -85,7 +106,7 @@ return (
 )}
 
 
-    <form action=''>
+    <form onSubmit={(e) => authHandler(e, 'signIn')}>
     <div>
         <label htmlFor="email">
             Email
@@ -110,11 +131,10 @@ return (
     <button 
         name='signIn' 
         type='submit' 
-        onClick={authHandler} 
         className={Classes.login_signInButton}>
         {loading.signIn ? (
             <ClipLoader color='#000'size={15} ></ClipLoader>
-        ):('Sing In')}
+        ):('Sign In')}
     </button>
 
     </form>
@@ -127,13 +147,30 @@ return (
     <button 
         name='signUp'
         type='button'
-        onClick={authHandler}
+        onClick={(e) => authHandler(e, 'signUp')}
         className={Classes.login_registerButton}>
         {loading.signUp ? (
             <ClipLoader color='#000'size={15} ></ClipLoader>
         ):(
             'Create your Amazon Account'
         )}
+    </button>
+
+    <div className={Classes.divider}>
+        <span>or</span>
+    </div>
+
+    <button
+        type='button'
+        onClick={googleSignIn}
+        className={Classes.google_button}
+        disabled={loading.signIn || loading.signUp}
+    >
+        <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google"
+        />
+        Continue with Google
     </button>
 {
     error && (<small style={{color:'red', paddingTop: '5px'}}>{error}</small>)

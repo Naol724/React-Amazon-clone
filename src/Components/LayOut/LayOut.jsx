@@ -1,11 +1,16 @@
 import React from 'react';
 import Header from '../Header/Header';
+import Footer from '../Footer/Footer';
+import classes from './LayOut.module.css';
 
 function LayOut({ children }) {
   return (
-    <div>
+    <div className={classes.layout}>
       <Header />
-      {children}
+      <main className={classes.main} id="main-content">
+        {children}
+      </main>
+      <Footer />
     </div>
   );
 }

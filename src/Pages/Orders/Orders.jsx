@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import Layout from "../../Components/LayOut/LayOut";
 import { db } from "../../Utility/firebase";
 import { DataContext } from "../../Components/DataProvider/DataProvider";
@@ -13,19 +14,17 @@ function Orders() {
   const location = useLocation();
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
 
-  // Scroll to top when component mounts
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
-    // Check if redirected from payment with success message
     if (location.state?.message) {
       setShowSuccessMessage(true);
-      // Hide message after 5 seconds
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         setShowSuccessMessage(false);
       }, 5000);
+      return () => clearTimeout(timer);
     }
   }, [location]);
 
@@ -35,28 +34,25 @@ function Orders() {
       return;
     }
 
-    console.log("Fetching orders for user:", user.uid);
+    const ordersQuery = query(
+      collection(db, "users", user.uid, "orders"),
+      orderBy("created", "desc")
+    );
 
-    // Use compat version to match Payment component
-    const unsubscribe = db
-      .collection("users")
-      .doc(user.uid)
-      .collection("orders")
-      .orderBy("created", "desc")
-      .onSnapshot((snapshot) => {
-        console.log("Orders snapshot received:", snapshot.docs.length, "orders");
+    const unsubscribe = onSnapshot(
+      ordersQuery,
+      (snapshot) => {
         setOrders(
-          snapshot.docs.map((doc) => {
-            console.log("Order data:", doc.id, doc.data());
-            return {
-              id: doc.id,
-              data: doc.data(),
-            };
-          })
+          snapshot.docs.map((orderDoc) => ({
+            id: orderDoc.id,
+            data: orderDoc.data(),
+          }))
         );
-      }, (error) => {
+      },
+      (error) => {
         console.error("Error fetching orders:", error);
-      });
+      }
+    );
 
     return () => unsubscribe();
   }, [user]);
@@ -66,25 +62,16 @@ function Orders() {
       <section className={classes.container}>
         <div className={classes.orderContainer}>
           
-          {/* Success Message */}
           {showSuccessMessage && (
-            <div style={{ 
-              backgroundColor: '#d4edda', 
-              color: '#155724', 
-              padding: '15px', 
-              borderRadius: '5px', 
-              marginBottom: '20px',
-              border: '1px solid #c3e6cb',
-              textAlign: 'center'
-            }}>
-              <h3>🎉 {location.state?.message}</h3>
+            <div className={classes.success} role="status">
+              <h3>{location.state?.message}</h3>
             </div>
           )}
 
           <h2>Your Orders</h2>
 
           {orders.length === 0 && (
-            <p style={{ padding: "20px" }}>No orders found</p>
+            <p className={classes.no_orders}>No orders found yet.</p>
           )}
 
           {orders.map((order) => (

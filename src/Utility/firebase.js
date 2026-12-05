@@ -1,19 +1,18 @@
-import firebase from "firebase/compat/app";
+import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
-import "firebase/compat/firestore";
-import "firebase/compat/auth";
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDOT-2clmH6MgKt108fUGV0XVb1FXuhPJw",
-  authDomain: "clone-b2076.firebaseapp.com",
-  projectId: "clone-b2076",
-  storageBucket: "clone-b2076.appspot.com",
-  messagingSenderId: "510631943790",
-  appId: "1:510631943790:web:286258b04d11524efb507f"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyDOT-2clmH6MgKt108fUGV0XVb1FXuhPJw",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "clone-b2076.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "clone-b2076",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "clone-b2076.appspot.com",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "510631943790",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:510631943790:web:286258b04d11524efb507f",
 };
 
-const app = firebase.initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
-export const db = app.firestore();
+export const db = getFirestore(app);
 export const googleProvider = new GoogleAuthProvider();

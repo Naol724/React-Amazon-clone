@@ -23,6 +23,10 @@
     transition: background-color 0.3s ease;
     font-size: 0.9rem;
     font-weight: 500;
+    width: 100%;
+    border: none;
+    color: white;
+    font-family: inherit;
 }
 
 .back_to_top:hover {
@@ -200,11 +204,12 @@
 }
 
 .social_links a {
-    font-size: 1.5rem;
+    font-size: 1rem;
     text-decoration: none;
     padding: 8px;
     border-radius: 50%;
     background-color: var(--footer-bg);
+    color: white;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
@@ -215,6 +220,7 @@
 
 .social_links a:hover {
     background-color: var(--primary-color);
+    color: #111;
     transform: translateY(-2px);
 }
 

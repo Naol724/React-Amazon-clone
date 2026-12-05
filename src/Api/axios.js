@@ -1,11 +1,15 @@
 import axios from "axios";
 
+const baseURL =
+  import.meta.env.VITE_API_URL?.replace(/\/$/, "") ||
+  "https://react-amazon-backend-project.onrender.com";
+
 const axiosInstance = axios.create({
-    // local instance of amazon-api backend
-    baseURL: "http://localhost:5000", // your amazon-api backend URL
-    
-    // Depoloyed version of amazon server on render.com
-    // baseURL: "https://react-amazon-clone-0jpc.onrender.com/",
+  baseURL,
+  timeout: 60000, // Render free tier can be slow to wake
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
 export { axiosInstance };

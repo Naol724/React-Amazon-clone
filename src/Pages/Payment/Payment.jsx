@@ -7,6 +7,7 @@ import { useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
 import CurrencyFormat from '../../Components/CurrencyFormat/CurrencyFormat';
 import { axiosInstance } from '../../Api/axios';
 import { db } from "../../Utility/firebase";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 import { useNavigate } from 'react-router-dom';
 import { ClipLoader } from 'react-spinners';
 import { Type } from "../../Utility/action.Type";
@@ -142,27 +143,17 @@ function Payment() {
                         created: paymentIntent.created,
                     });
 
-                    // Check if order already exists to prevent duplicates
-                    const existingOrder = await db
-                        .collection("users")
-                        .doc(user.uid)
-                        .collection("orders")
-                        .doc(paymentIntent.id)
-                        .get();
+                    const orderRef = doc(db, "users", user.uid, "orders", paymentIntent.id);
+                    const existingOrder = await getDoc(orderRef);
 
-                    if (existingOrder.exists) {
+                    if (existingOrder.exists()) {
                         console.log("Order already exists, skipping save");
                     } else {
-                        await db
-                            .collection("users")
-                            .doc(user.uid)
-                            .collection("orders")
-                            .doc(paymentIntent.id)
-                            .set({
-                                basket: basket,
-                                amount: paymentIntent.amount,
-                                created: paymentIntent.created,
-                            });
+                        await setDoc(orderRef, {
+                            basket: basket,
+                            amount: paymentIntent.amount,
+                            created: paymentIntent.created,
+                        });
 
                         console.log("Order saved to Firebase successfully");
                     }
@@ -205,8 +196,16 @@ function Payment() {
             console.error("Error response:", error.response?.data);
             
             let errorMessage = "Payment failed. Please try again.";
-            
-            if (error.response?.data?.message) {
+
+            if (!error.response) {
+                if (error.code === "ECONNABORTED") {
+                    errorMessage =
+                        "The payment server took too long to respond. Please try again in a moment.";
+                } else {
+                    errorMessage =
+                        "Unable to reach the payment server. Check your connection and try again.";
+                }
+            } else if (error.response?.data?.message) {
                 errorMessage = error.response.data.message;
             } else if (error.response?.data?.error) {
                 errorMessage = error.response.data.error;

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube, FaLinkedinIn } from "react-icons/fa";
 import classes from "./Footer.module.css";
 
 const Footer = () => {
@@ -7,78 +8,60 @@ const Footer = () => {
     {
       title: "Get to Know Us",
       links: [
-        { name: "About Amazon", path: "/about" },
-        { name: "Careers", path: "/careers" },
-        { name: "Press Releases", path: "/press" },
-        { name: "Amazon Science", path: "/science" }
-      ]
+        { name: "About Amazon", path: "/customer-service" },
+        { name: "Careers", path: "/customer-service" },
+        { name: "Press Releases", path: "/customer-service" },
+        { name: "Amazon Science", path: "/customer-service" },
+      ],
     },
     {
       title: "Make Money with Us",
       links: [
         { name: "Sell on Amazon", path: "/sell" },
-        { name: "Sell apps on Amazon", path: "/sell-apps" },
-        { name: "Become an Affiliate", path: "/affiliate" },
-        { name: "Advertise Your Products", path: "/advertise" }
-      ]
+        { name: "Become an Affiliate", path: "/sell" },
+        { name: "Advertise Your Products", path: "/sell" },
+        { name: "Self-Publish with Us", path: "/sell" },
+      ],
     },
     {
       title: "Amazon Payment Products",
       links: [
-        { name: "Amazon Business Card", path: "/business-card" },
-        { name: "Shop with Points", path: "/points" },
-        { name: "Reload Your Balance", path: "/reload" },
-        { name: "Amazon Currency Converter", path: "/currency" }
-      ]
+        { name: "Gift Cards", path: "/gift-cards" },
+        { name: "Shop with Points", path: "/gift-cards" },
+        { name: "Reload Your Balance", path: "/gift-cards" },
+        { name: "Amazon Currency Converter", path: "/customer-service" },
+      ],
     },
     {
       title: "Let Us Help You",
       links: [
         { name: "Your Account", path: "/auth" },
         { name: "Your Orders", path: "/orders" },
-        { name: "Shipping Rates & Policies", path: "/shipping" },
-        { name: "Returns & Replacements", path: "/returns" },
-        { name: "Amazon Assistant", path: "/assistant" },
-        { name: "Help", path: "/customer-service" }
-      ]
-    }
-  ];
-
-  const languages = [
-    { code: "en", name: "English", flag: "🇺🇸" },
-    { code: "es", name: "Español", flag: "🇪🇸" },
-    { code: "fr", name: "Français", flag: "🇫🇷" },
-    { code: "de", name: "Deutsch", flag: "🇩🇪" },
-    { code: "it", name: "Italiano", flag: "🇮🇹" },
-    { code: "pt", name: "Português", flag: "🇵🇹" }
-  ];
-
-  const countries = [
-    "Amazon.com", "Amazon.ca", "Amazon.com.mx", "Amazon.com.br",
-    "Amazon.co.uk", "Amazon.de", "Amazon.fr", "Amazon.it",
-    "Amazon.es", "Amazon.nl", "Amazon.com.au", "Amazon.co.jp",
-    "Amazon.in", "Amazon.cn", "Amazon.sg", "Amazon.ae"
+        { name: "Shipping Rates & Policies", path: "/customer-service" },
+        { name: "Returns & Replacements", path: "/customer-service" },
+        { name: "Help", path: "/customer-service" },
+      ],
+    },
   ];
 
   return (
     <footer className={classes.footer}>
-      {/* Back to Top */}
-      <div 
+      <button
+        type="button"
         className={classes.back_to_top}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >
         Back to top
-      </div>
+      </button>
 
-      {/* Main Footer Content */}
       <div className={classes.footer_content}>
         <div className={classes.footer_sections}>
-          {footerSections.map((section, index) => (
-            <div key={index} className={classes.footer_section}>
+          {footerSections.map((section) => (
+            <div key={section.title} className={classes.footer_section}>
               <h3>{section.title}</h3>
               <ul>
-                {section.links.map((link, linkIndex) => (
-                  <li key={linkIndex}>
+                {section.links.map((link) => (
+                  <li key={link.name}>
                     <Link to={link.path}>{link.name}</Link>
                   </li>
                 ))}
@@ -88,84 +71,74 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Logo and Language/Country Selector */}
       <div className={classes.footer_middle}>
         <div className={classes.footer_logo}>
-          <Link to="/">
+          <Link to="/" aria-label="Amazon home">
             <img
               src="https://pngimg.com/uploads/amazon/amazon_PNG11.png"
-              alt="Amazon Logo"
+              alt="Amazon"
             />
           </Link>
         </div>
-        
+
         <div className={classes.selectors}>
           <div className={classes.language_selector}>
-            <select>
-              {languages.map((lang) => (
-                <option key={lang.code} value={lang.code}>
-                  {lang.flag} {lang.name}
-                </option>
-              ))}
+            <select aria-label="Language">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
             </select>
           </div>
-          
+
           <div className={classes.currency_selector}>
-            <select>
+            <select aria-label="Currency">
               <option value="usd">$ USD - U.S. Dollar</option>
               <option value="eur">€ EUR - Euro</option>
               <option value="gbp">£ GBP - British Pound</option>
-              <option value="cad">$ CAD - Canadian Dollar</option>
             </select>
           </div>
-          
+
           <div className={classes.country_selector}>
-            <select>
-              <option value="us">🇺🇸 United States</option>
-              <option value="ca">🇨🇦 Canada</option>
-              <option value="uk">🇬🇧 United Kingdom</option>
-              <option value="de">🇩🇪 Germany</option>
-              <option value="fr">🇫🇷 France</option>
-              <option value="it">🇮🇹 Italy</option>
-              <option value="es">🇪🇸 Spain</option>
-              <option value="jp">🇯🇵 Japan</option>
+            <select aria-label="Country">
+              <option value="us">United States</option>
+              <option value="et">Ethiopia</option>
+              <option value="uk">United Kingdom</option>
+              <option value="ca">Canada</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* Amazon Sites */}
-      <div className={classes.amazon_sites}>
-        <div className={classes.sites_grid}>
-          {countries.map((site, index) => (
-            <a key={index} href="#" className={classes.site_link}>
-              {site}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom Footer */}
       <div className={classes.footer_bottom}>
         <div className={classes.footer_links}>
-          <Link to="/conditions">Conditions of Use</Link>
-          <Link to="/privacy">Privacy Notice</Link>
-          <Link to="/interest-ads">Interest-Based Ads</Link>
+          <Link to="/customer-service">Conditions of Use</Link>
+          <Link to="/customer-service">Privacy Notice</Link>
+          <Link to="/customer-service">Interest-Based Ads</Link>
         </div>
         <div className={classes.copyright}>
-          © 1996-2024, Amazon.com, Inc. or its affiliates
+          © {new Date().getFullYear()}, Amazon Clone — Demo project
         </div>
       </div>
 
-      {/* Social Media */}
       <div className={classes.social_media}>
         <h4>Connect with us</h4>
         <div className={classes.social_links}>
-          <a href="#" aria-label="Facebook">📘</a>
-          <a href="#" aria-label="Twitter">🐦</a>
-          <a href="#" aria-label="Instagram">📷</a>
-          <a href="#" aria-label="YouTube">📺</a>
-          <a href="#" aria-label="LinkedIn">💼</a>
+          <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <FaFacebookF />
+          </a>
+          <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter">
+            <FaTwitter />
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <FaInstagram />
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube">
+            <FaYoutube />
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <FaLinkedinIn />
+          </a>
         </div>
       </div>
     </footer>

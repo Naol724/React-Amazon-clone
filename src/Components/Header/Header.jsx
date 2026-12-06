@@ -73,19 +73,25 @@ const Header = () => {
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <HiX size={24} /> : <HiOutlineMenu size={24} />}
+            {mobileMenuOpen ? <HiX size={22} /> : <HiOutlineMenu size={22} />}
+            <span className={Classes.menu_label}>Menu</span>
           </button>
 
           <div className={Classes.logo_container}>
-            <Link to="/" onClick={() => setMobileMenuOpen(false)} aria-label="Amazon home">
-              <img
-                src="https://pngimg.com/uploads/amazon/amazon_PNG11.png"
-                alt="Amazon"
-              />
+            <Link
+              to="/"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="NEXORA home"
+              className={Classes.brand}
+            >
+              <span className={Classes.brand_mark} aria-hidden="true">
+                N
+              </span>
+              <span className={Classes.brand_name}>NEXORA</span>
             </Link>
 
             <div className={Classes.delivery} title="Delivery location">
-              <SlLocationPin size={18} aria-hidden="true" />
+              <SlLocationPin size={16} aria-hidden="true" />
               <div>
                 <p>Deliver to</p>
                 <span>Ethiopia</span>
@@ -108,10 +114,11 @@ const Header = () => {
               onChange={(e) => setSearchCategory(e.target.value)}
             >
               <option value="">All</option>
-              <option value="electronics">Electronics</option>
-              <option value="men's clothing">Men&apos;s Clothing</option>
-              <option value="women's clothing">Women&apos;s Clothing</option>
-              <option value="jewelery">Jewelery</option>
+              <option value="smartphones">Smartphones</option>
+              <option value="laptops">Laptops</option>
+              <option value="mens-shirts">Men&apos;s Shirts</option>
+              <option value="womens-dresses">Women&apos;s Dresses</option>
+              <option value="furniture">Furniture</option>
             </select>
             <label htmlFor="desktop-search" className="sr-only">
               Search products
@@ -119,7 +126,7 @@ const Header = () => {
             <input
               id="desktop-search"
               type="search"
-              placeholder="Search Amazon"
+              placeholder="Search NEXORA"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className={Classes.search_input}
@@ -140,15 +147,6 @@ const Header = () => {
           </button>
 
           <div className={Classes.order_container}>
-            <div className={Classes.language}>
-              <img src="https://flagcdn.com/w20/us.png" alt="" />
-              <select aria-label="Language">
-                <option value="EN">EN</option>
-                <option value="ES">ES</option>
-                <option value="FR">FR</option>
-              </select>
-            </div>
-
             {user ? (
               <div className={Classes.account_link}>
                 <div>
@@ -166,7 +164,7 @@ const Header = () => {
               <Link to="/auth" className={Classes.account_link}>
                 <div>
                   <p>Hello, sign in</p>
-                  <span>Account & Lists</span>
+                  <span>Account</span>
                 </div>
               </Link>
             )}
@@ -179,7 +177,7 @@ const Header = () => {
             </Link>
 
             <Link to="/cart" className={Classes.cart} aria-label={`Cart, ${totalItem} items`}>
-              <BiCart size={35} aria-hidden="true" />
+              <BiCart size={30} aria-hidden="true" />
               <span className={Classes.cart_count}>{totalItem}</span>
               <span className={Classes.cart_text}>Cart</span>
             </Link>
@@ -196,14 +194,15 @@ const Header = () => {
                 aria-label="Search category"
               >
                 <option value="">All</option>
-                <option value="electronics">Electronics</option>
-                <option value="men's clothing">Men&apos;s Clothing</option>
-                <option value="women's clothing">Women&apos;s Clothing</option>
-                <option value="jewelery">Jewelery</option>
+                <option value="smartphones">Smartphones</option>
+                <option value="laptops">Laptops</option>
+                <option value="mens-shirts">Men&apos;s Shirts</option>
+                <option value="womens-dresses">Women&apos;s Dresses</option>
+                <option value="furniture">Furniture</option>
               </select>
               <input
                 type="search"
-                placeholder="Search Amazon"
+                placeholder="Search NEXORA"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className={Classes.search_input}
@@ -243,40 +242,44 @@ const Header = () => {
               </div>
 
               <nav className={Classes.mobile_menu_links} aria-label="Mobile">
-                <Link to="/orders" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
-                  <span>Your Orders</span>
-                </Link>
-                <Link to="/cart" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
-                  <span>Your Cart ({totalItem})</span>
-                </Link>
+                <p className={Classes.mobile_section_label}>Shop</p>
                 <Link
-                  to="/category/electronics"
+                  to="/category/smartphones"
                   onClick={handleMobileLinkClick}
                   className={Classes.mobile_link}
                 >
-                  <span>Electronics</span>
+                  <span>Smartphones</span>
                 </Link>
                 <Link
-                  to="/category/men's clothing"
+                  to="/category/laptops"
                   onClick={handleMobileLinkClick}
                   className={Classes.mobile_link}
                 >
-                  <span>Men&apos;s Clothing</span>
+                  <span>Laptops</span>
                 </Link>
                 <Link
-                  to="/category/women's clothing"
+                  to="/category/mens-shirts"
                   onClick={handleMobileLinkClick}
                   className={Classes.mobile_link}
                 >
-                  <span>Women&apos;s Clothing</span>
+                  <span>Men&apos;s Shirts</span>
                 </Link>
                 <Link
-                  to="/category/jewelery"
+                  to="/category/womens-dresses"
                   onClick={handleMobileLinkClick}
                   className={Classes.mobile_link}
                 >
-                  <span>Jewelery</span>
+                  <span>Women&apos;s Dresses</span>
                 </Link>
+                <Link
+                  to="/category/furniture"
+                  onClick={handleMobileLinkClick}
+                  className={Classes.mobile_link}
+                >
+                  <span>Furniture</span>
+                </Link>
+
+                <p className={Classes.mobile_section_label}>Explore</p>
                 <Link
                   to="/category/deals"
                   onClick={handleMobileLinkClick}
@@ -284,25 +287,29 @@ const Header = () => {
                 >
                   <span>Today&apos;s Deals</span>
                 </Link>
+                <Link to="/gift-cards" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
+                  <span>Gift Cards</span>
+                </Link>
+                <Link to="/registry" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
+                  <span>Registry</span>
+                </Link>
+                <Link to="/sell" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
+                  <span>Sell on NEXORA</span>
+                </Link>
+
+                <p className={Classes.mobile_section_label}>Account</p>
+                <Link to="/orders" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
+                  <span>Your Orders</span>
+                </Link>
+                <Link to="/cart" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
+                  <span>Your Cart ({totalItem})</span>
+                </Link>
                 <Link
                   to="/customer-service"
                   onClick={handleMobileLinkClick}
                   className={Classes.mobile_link}
                 >
                   <span>Customer Service</span>
-                </Link>
-                <Link to="/registry" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
-                  <span>Registry</span>
-                </Link>
-                <Link
-                  to="/gift-cards"
-                  onClick={handleMobileLinkClick}
-                  className={Classes.mobile_link}
-                >
-                  <span>Gift Cards</span>
-                </Link>
-                <Link to="/sell" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
-                  <span>Sell</span>
                 </Link>
               </nav>
             </div>

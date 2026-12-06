@@ -27,7 +27,7 @@ function GiftCards() {
     <Layout>
       <div className={classes.giftcards_container}>
         <div className={classes.giftcards_header}>
-          <h1>Amazon Gift Cards</h1>
+          <h1>NEXORA Gift Cards</h1>
           <p>The perfect gift for any occasion - delivered instantly</p>
         </div>
 
@@ -124,7 +124,7 @@ function GiftCards() {
               style={{ backgroundColor: designs[selectedDesign].color }}
             >
               <div className={classes.preview_header}>
-                <span className={classes.amazon_logo}>amazon</span>
+                <span className={classes.amazon_logo}>NEXORA</span>
                 <span className={classes.gift_card_text}>Gift Card</span>
               </div>
               
@@ -146,7 +146,7 @@ function GiftCards() {
 
         {/* Features */}
         <section className={classes.features_section}>
-          <h2>Why Choose Amazon Gift Cards?</h2>
+          <h2>Why Choose NEXORA Gift Cards?</h2>
           <div className={classes.features_grid}>
             <div className={classes.feature_item}>
               <div className={classes.feature_icon}>⚡</div>

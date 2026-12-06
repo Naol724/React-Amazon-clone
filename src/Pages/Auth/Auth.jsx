@@ -187,12 +187,11 @@ function Auth() {
 
   return (
     <section className={Classes.login}>
-      <Link to="/" aria-label="Amazon home" className={Classes.logo_link}>
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/archive/a/a9/20220213013321%21Amazon_logo.svg"
-          alt="Amazon"
-          className={Classes.brand_logo}
-        />
+      <Link to="/" aria-label="NEXORA home" className={Classes.logo_link}>
+        <span className={Classes.brand_mark} aria-hidden="true">
+          N
+        </span>
+        <span className={Classes.brand_word}>NEXORA</span>
       </Link>
 
       <div className={Classes.login_container}>
@@ -252,7 +251,7 @@ function Auth() {
         </form>
 
         <p className={Classes.legal}>
-          By signing-in you agree to Amazon&apos;s Conditions of Use &amp; Sale.
+          By signing-in you agree to NEXORA&apos;s Conditions of Use &amp; Sale.
           Please see our Privacy Notice, our Cookies Notice and our
           Interest-Based Ads Notice.
         </p>
@@ -267,7 +266,7 @@ function Auth() {
           {loading.signUp ? (
             <ClipLoader color="#000" size={15} />
           ) : (
-            'Create your Amazon Account'
+            'Create your NEXORA Account'
           )}
         </button>
 

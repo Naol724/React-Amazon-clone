@@ -52,7 +52,7 @@ function Sell() {
     <Layout>
       <div className={classes.sell_container}>
         <div className={classes.sell_header}>
-          <h1>Start Selling on Amazon</h1>
+          <h1>Start Selling on NEXORA</h1>
           <p>Reach millions of customers and grow your business</p>
           <button className={classes.get_started_btn}>Get Started</button>
         </div>
@@ -118,7 +118,7 @@ function Sell() {
 
         {/* Benefits */}
         <section className={classes.benefits_section}>
-          <h2>Why Sell on Amazon?</h2>
+          <h2>Why Sell on NEXORA?</h2>
           <div className={classes.benefits_grid}>
             <div className={classes.benefit_item}>
               <div className={classes.benefit_icon}>🌍</div>
@@ -128,7 +128,7 @@ function Sell() {
             <div className={classes.benefit_item}>
               <div className={classes.benefit_icon}>🚚</div>
               <h3>Fulfillment Options</h3>
-              <p>Use Amazon's fulfillment network or ship yourself</p>
+              <p>Use NEXORA&apos;s fulfillment network or ship yourself</p>
             </div>
             <div className={classes.benefit_item}>
               <div className={classes.benefit_icon}>📊</div>
@@ -143,7 +143,7 @@ function Sell() {
             <div className={classes.benefit_item}>
               <div className={classes.benefit_icon}>🛡️</div>
               <h3>Trust & Safety</h3>
-              <p>Amazon's A-to-Z guarantee protects buyers and sellers</p>
+              <p>NEXORA&apos;s buyer guarantee protects shoppers and sellers</p>
             </div>
             <div className={classes.benefit_item}>
               <div className={classes.benefit_icon}>📞</div>
@@ -156,7 +156,7 @@ function Sell() {
         {/* CTA Section */}
         <section className={classes.cta_section}>
           <h2>Ready to Start Selling?</h2>
-          <p>Join millions of sellers and start your Amazon business today</p>
+          <p>Join thousands of sellers and start your NEXORA business today</p>
           <button className={classes.start_selling_btn}>Start Selling Now</button>
         </section>
       </div>

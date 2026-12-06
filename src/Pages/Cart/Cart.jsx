@@ -50,7 +50,7 @@ function Cart() {
 
           {basket?.length === 0 ? (
             <div className={Classes.empty_state}>
-              <h2>Your Amazon Cart is empty</h2>
+              <h2>Your NEXORA cart is empty</h2>
               <p>Browse products and add items to get started.</p>
               <Link to="/" className={Classes.shop_link}>
                 Continue shopping

@@ -18,11 +18,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(to bottom, #ffe566, var(--primary-color));
-  color: #111;
-  border: 1px solid #fcd200;
+  background: linear-gradient(135deg, #5eead4, var(--primary-shade));
+  color: var(--brand-ink);
+  border: 1px solid var(--primary-hover);
   padding: 10px 16px;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -31,7 +31,7 @@
 }
 
 .back_button:hover {
-  background: linear-gradient(to bottom, var(--primary-color), var(--primary-shade));
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
 }
 
 .title_section {
@@ -62,8 +62,9 @@
 
 .products_container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  width: 100%;
 }
 
 .no_results {
@@ -86,11 +87,11 @@
 }
 
 .back_to_home_btn {
-  background: linear-gradient(to bottom, #ffe566, var(--primary-color));
-  color: #111;
-  border: 1px solid #fcd200;
+  background: linear-gradient(135deg, #5eead4, var(--primary-shade));
+  color: var(--brand-ink);
+  border: 1px solid var(--primary-hover);
   padding: 10px 20px;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;

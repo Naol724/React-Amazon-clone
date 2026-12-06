@@ -5,8 +5,10 @@ import ProductCard from "../../Components/Product/ProductCard";
 import Classes from "./Results.module.css";
 import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
-import axios from "axios";
-import { productUrl } from "../../Api/endPoints";
+import {
+  fetchProductsByCategory,
+  searchProducts,
+} from "../../Api/products";
 
 function Results() {
   const [isLoading, setIsLoading] = useState(true);
@@ -24,46 +26,30 @@ function Results() {
   useEffect(() => {
     setIsLoading(true);
 
-    if (categoryName === "search" && searchQuery) {
-      axios
-        .get(`${productUrl}/products`)
-        .then((res) => {
-          const query = searchQuery.toLowerCase();
-          const filteredResults = res.data.filter((product) => {
-            const matchesQuery =
-              product.title.toLowerCase().includes(query) ||
-              product.description.toLowerCase().includes(query) ||
-              product.category.toLowerCase().includes(query);
+    const load = async () => {
+      try {
+        if (categoryName === "search" && searchQuery) {
+          let mapped = await searchProducts(searchQuery);
+          if (categoryFilter) {
+            mapped = mapped.filter(
+              (product) =>
+                product.category?.toLowerCase() === categoryFilter.toLowerCase()
+            );
+          }
+          setResults(mapped);
+        } else {
+          const mapped = await fetchProductsByCategory(categoryName);
+          setResults(mapped);
+        }
+      } catch (err) {
+        console.log(err);
+        setResults([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-            const matchesCategory = categoryFilter
-              ? product.category.toLowerCase() === categoryFilter.toLowerCase()
-              : true;
-
-            return matchesQuery && matchesCategory;
-          });
-          setResults(filteredResults);
-        })
-        .catch((err) => {
-          console.log(err);
-          setResults([]);
-        })
-        .finally(() => {
-          setIsLoading(false);
-        });
-    } else {
-      axios
-        .get(`${productUrl}/products/category/${categoryName}`)
-        .then((res) => {
-          setResults(res.data);
-        })
-        .catch((err) => {
-          console.log(err);
-          setResults([]);
-        })
-        .finally(() => {
-          setIsLoading(false);
-        });
-    }
+    load();
   }, [categoryName, searchQuery, categoryFilter]);
 
   const getPageTitle = () => {
@@ -71,7 +57,7 @@ function Results() {
       return `Results for "${searchQuery}"`;
     }
     return categoryName
-      ? categoryName.charAt(0).toUpperCase() + categoryName.slice(1)
+      ? categoryName.replace(/-/g, " ")
       : "Results";
   };
 

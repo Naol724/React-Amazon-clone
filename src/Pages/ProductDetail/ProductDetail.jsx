@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import axios from "axios";
 import LayOut from "../../Components/LayOut/LayOut";
 import Loader from "../../Components/Loader/Loader";
 import ProductCard from "../../Components/Product/ProductCard";
 import Classes from "./ProductDetail.module.css";
-
-const productUrl = "https://fakestoreapi.com";
+import { fetchProductById } from "../../Api/products";
 
 function ProductDetail() {
   const [product, setProduct] = useState(null);
@@ -19,14 +17,14 @@ function ProductDetail() {
 
   useEffect(() => {
     setIsLoading(true);
-    axios
-      .get(`${productUrl}/products/${productId}`)
-      .then((res) => {
-        setProduct(res.data);
+    fetchProductById(productId)
+      .then((mapped) => {
+        setProduct(mapped);
         setIsLoading(false);
       })
       .catch((err) => {
         console.log(err);
+        setProduct(null);
         setIsLoading(false);
       });
   }, [productId]);

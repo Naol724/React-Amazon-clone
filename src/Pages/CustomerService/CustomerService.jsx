@@ -191,7 +191,7 @@ function CustomerService() {
           <div className={classes.contact_methods}>
             <div className={classes.contact_method}>
               <h3>📞 Phone Support</h3>
-              <p>1-800-AMAZON (1-800-262-9663)</p>
+              <p>1-800-NEXORA</p>
               <p>Available 24/7</p>
             </div>
             <div className={classes.contact_method}>
@@ -201,7 +201,7 @@ function CustomerService() {
             </div>
             <div className={classes.contact_method}>
               <h3>📧 Email Support</h3>
-              <p>support@amazon-clone.com</p>
+              <p>support@nexora.shop</p>
               <p>Response within 24 hours</p>
             </div>
           </div>

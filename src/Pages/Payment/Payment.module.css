@@ -1,14 +1,17 @@
 :root {
-    --primary-color: #fcbd69;
-    --primary-shade: #d29644;
+    --primary-color: #2dd4bf;
+    --primary-shade: #14b8a6;
 }
 
 .payment_header {
     padding: 15px;
     text-align: center;
     font-size: 24px;
-    background-color: rgb(254, 237, 237);
-    border-bottom: 1px solid #ddd;
+    background-color: #ecfdf8;
+    border-bottom: 1px solid var(--border-color, #dde3ec);
+    font-family: var(--font-display, Sora, sans-serif);
+    font-weight: 700;
+    color: var(--text-color, #101828);
 }
 
 /* Section wrapper */

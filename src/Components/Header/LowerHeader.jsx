@@ -1,47 +1,22 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
-import { FaFire, FaHeadset, FaGift, FaCreditCard, FaStore } from "react-icons/fa";
 import Classes from "./Header.module.css";
 
 const categories = [
-  { name: "Electronics", path: "/category/electronics" },
-  { name: "Men's Clothing", path: "/category/men's clothing" },
-  { name: "Women's Clothing", path: "/category/women's clothing" },
-  { name: "Jewelery", path: "/category/jewelery" },
+  { name: "Smartphones", path: "/category/smartphones" },
+  { name: "Laptops", path: "/category/laptops" },
+  { name: "Men's Shirts", path: "/category/mens-shirts" },
+  { name: "Women's Dresses", path: "/category/womens-dresses" },
+  { name: "Furniture", path: "/category/furniture" },
 ];
 
 const menuItems = [
-  {
-    name: "Today's Deals",
-    path: "/category/deals",
-    icon: <FaFire />,
-    description: "Limited-time offers & flash sales",
-  },
-  {
-    name: "Customer Service",
-    path: "/customer-service",
-    icon: <FaHeadset />,
-    description: "24/7 support & help center",
-  },
-  {
-    name: "Registry",
-    path: "/registry",
-    icon: <FaGift />,
-    description: "Wedding, baby & gift registries",
-  },
-  {
-    name: "Gift Cards",
-    path: "/gift-cards",
-    icon: <FaCreditCard />,
-    description: "Perfect gifts for everyone",
-  },
-  {
-    name: "Sell",
-    path: "/sell",
-    icon: <FaStore />,
-    description: "Start your business with us",
-  },
+  { name: "Today's Deals", path: "/category/deals" },
+  { name: "Customer Service", path: "/customer-service" },
+  { name: "Registry", path: "/registry" },
+  { name: "Gift Cards", path: "/gift-cards" },
+  { name: "Sell", path: "/sell" },
 ];
 
 const LowerHeader = () => {
@@ -77,11 +52,11 @@ const LowerHeader = () => {
             aria-haspopup="true"
           >
             <MenuIcon fontSize="small" />
-            <span>All</span>
+            <span>Shop</span>
           </button>
           {allOpen && (
             <div className={Classes.all_dropdown} role="menu">
-              <p className={Classes.dropdown_title}>Shop by Department</p>
+              <p className={Classes.dropdown_title}>Categories</p>
               {categories.map((cat) => (
                 <Link
                   key={cat.path}
@@ -98,10 +73,7 @@ const LowerHeader = () => {
         </li>
         {menuItems.map((item) => (
           <li key={item.path} className={Classes.nav_item}>
-            <Link to={item.path} className={Classes.nav_link} title={item.description}>
-              <span className={Classes.nav_icon} aria-hidden="true">
-                {item.icon}
-              </span>
+            <Link to={item.path} className={Classes.nav_link}>
               <span className={Classes.nav_text}>{item.name}</span>
             </Link>
           </li>

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import Loader from "../Loader/Loader";
 import ProductCard from "./ProductCard";
 import Classes from "./Product.module.css";
+import { fetchAllProducts } from "../../Api/products";
 
 function Product() {
   const [products, setProducts] = useState([]);
@@ -11,10 +11,9 @@ function Product() {
   useEffect(() => {
     setIsLoading(true);
 
-    axios
-      .get("https://fakestoreapi.com/products")
-      .then((res) => {
-        setProducts(res.data);
+    fetchAllProducts(48)
+      .then((mapped) => {
+        setProducts(mapped);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -28,7 +27,7 @@ function Product() {
       <div className={Classes.section_header}>
         <div>
           <h2>Recommended for you</h2>
-          <p>Curated picks from our most popular products</p>
+          <p>Curated picks from NEXORA&apos;s most popular products</p>
         </div>
       </div>
 

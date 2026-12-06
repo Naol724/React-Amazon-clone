@@ -10,14 +10,33 @@
 
 .logo_link {
     display: inline-flex;
+    align-items: center;
     justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    margin: 18px auto 12px;
+    color: var(--brand-ink, #0b1220);
 }
 
-.brand_logo {
-    width: 120px;
-    max-width: 150px;
-    margin: 20px auto 10px;
-    object-fit: contain;
+.brand_mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #5eead4, #0d9488);
+    color: #0b1220;
+    font-family: var(--font-display, Sora, sans-serif);
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.brand_word {
+    font-family: var(--font-display, Sora, sans-serif);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    font-size: 1.45rem;
 }
 
 .login_container{
@@ -107,20 +126,21 @@
 }
 
 .login_signInButton{
-    border: 1px solid #fcd200;
-    background: linear-gradient(to bottom, #ffe566, #ffd814);
-    border-radius: 20px;
+    border: 1px solid #0d9488;
+    background: linear-gradient(135deg, #5eead4, #14b8a6);
+    border-radius: 999px;
     width: 100%;
     height: 42px;
     margin-top: 6px;
     cursor: pointer;
     font-size: 14px;
     font-weight: 700;
+    color: #0b1220;
     transition: background 0.2s ease, opacity 0.2s ease;
 }
 
 .login_signInButton:hover{
-    background: linear-gradient(to bottom, #ffd814, #f7ca00);
+    background: linear-gradient(135deg, #2dd4bf, #0d9488);
 }
 
 .login_signInButton:disabled,
@@ -225,9 +245,8 @@
         padding-top: 50px;
     }
 
-    .brand_logo {
-        width: 100px;
-        margin: 20px auto;
+    .brand_word {
+        font-size: 1.25rem;
     }
 
     .login_container {
@@ -265,9 +284,13 @@
         padding-top: 30px;
     }
 
-    .brand_logo {
-        width: 80px;
-        margin: 15px auto;
+    .brand_mark {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand_word {
+        font-size: 1.1rem;
     }
 
     .login_container {

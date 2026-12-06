@@ -1,35 +1,46 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube, FaLinkedinIn } from "react-icons/fa";
 import classes from "./Footer.module.css";
 
 const Footer = () => {
+  const [openSection, setOpenSection] = useState(null);
+  const [isCompact, setIsCompact] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 768px)");
+    const update = () => setIsCompact(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
   const footerSections = [
     {
       title: "Get to Know Us",
       links: [
-        { name: "About Amazon", path: "/customer-service" },
+        { name: "About NEXORA", path: "/customer-service" },
         { name: "Careers", path: "/customer-service" },
-        { name: "Press Releases", path: "/customer-service" },
-        { name: "Amazon Science", path: "/customer-service" },
+        { name: "Press", path: "/customer-service" },
+        { name: "Sustainability", path: "/customer-service" },
       ],
     },
     {
       title: "Make Money with Us",
       links: [
-        { name: "Sell on Amazon", path: "/sell" },
+        { name: "Sell on NEXORA", path: "/sell" },
         { name: "Become an Affiliate", path: "/sell" },
-        { name: "Advertise Your Products", path: "/sell" },
-        { name: "Self-Publish with Us", path: "/sell" },
+        { name: "Advertise Products", path: "/sell" },
+        { name: "Seller Support", path: "/sell" },
       ],
     },
     {
-      title: "Amazon Payment Products",
+      title: "Payment Products",
       links: [
         { name: "Gift Cards", path: "/gift-cards" },
         { name: "Shop with Points", path: "/gift-cards" },
-        { name: "Reload Your Balance", path: "/gift-cards" },
-        { name: "Amazon Currency Converter", path: "/customer-service" },
+        { name: "Reload Balance", path: "/gift-cards" },
+        { name: "Currency Help", path: "/customer-service" },
       ],
     },
     {
@@ -37,9 +48,9 @@ const Footer = () => {
       links: [
         { name: "Your Account", path: "/auth" },
         { name: "Your Orders", path: "/orders" },
-        { name: "Shipping Rates & Policies", path: "/customer-service" },
+        { name: "Shipping & Delivery", path: "/customer-service" },
         { name: "Returns & Replacements", path: "/customer-service" },
-        { name: "Help", path: "/customer-service" },
+        { name: "Help Center", path: "/customer-service" },
       ],
     },
   ];
@@ -56,28 +67,48 @@ const Footer = () => {
 
       <div className={classes.footer_content}>
         <div className={classes.footer_sections}>
-          {footerSections.map((section) => (
-            <div key={section.title} className={classes.footer_section}>
-              <h3>{section.title}</h3>
-              <ul>
-                {section.links.map((link) => (
-                  <li key={link.name}>
-                    <Link to={link.path}>{link.name}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {footerSections.map((section) => {
+            const isOpen = !isCompact || openSection === section.title;
+            return (
+              <div key={section.title} className={classes.footer_section}>
+                <button
+                  type="button"
+                  className={classes.section_toggle}
+                  aria-expanded={isOpen}
+                  onClick={() => {
+                    if (!isCompact) return;
+                    setOpenSection((current) =>
+                      current === section.title ? null : section.title
+                    );
+                  }}
+                >
+                  <h3>{section.title}</h3>
+                  <span className={classes.toggle_icon} aria-hidden="true">
+                    {isCompact ? (isOpen ? "−" : "+") : ""}
+                  </span>
+                </button>
+                {isOpen && (
+                  <ul>
+                    {section.links.map((link) => (
+                      <li key={link.name}>
+                        <Link to={link.path}>{link.name}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
       <div className={classes.footer_middle}>
         <div className={classes.footer_logo}>
-          <Link to="/" aria-label="Amazon home">
-            <img
-              src="https://pngimg.com/uploads/amazon/amazon_PNG11.png"
-              alt="Amazon"
-            />
+          <Link to="/" aria-label="NEXORA home" className={classes.brand}>
+            <span className={classes.brand_mark} aria-hidden="true">
+              N
+            </span>
+            <span className={classes.brand_name}>NEXORA</span>
           </Link>
         </div>
 
@@ -117,12 +148,12 @@ const Footer = () => {
           <Link to="/customer-service">Interest-Based Ads</Link>
         </div>
         <div className={classes.copyright}>
-          © {new Date().getFullYear()}, Amazon Clone — Demo project
+          © {new Date().getFullYear()} NEXORA. All rights reserved.
         </div>
       </div>
 
       <div className={classes.social_media}>
-        <h4>Connect with us</h4>
+        <h4>Connect with NEXORA</h4>
         <div className={classes.social_links}>
           <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
             <FaFacebookF />

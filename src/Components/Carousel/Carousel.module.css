@@ -2,13 +2,37 @@
   position: relative;
   overflow: hidden;
   background: var(--page-bg);
+  width: 100%;
+  max-width: 100%;
+}
+
+.slide {
+  width: 100%;
 }
 
 .hero_img :global(.carousel .slide img) {
   width: 100%;
-  height: clamp(180px, 42vw, 520px);
+  height: clamp(180px, 40vw, 460px);
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
+}
+
+.hero_img :global(.control-dots) {
+  bottom: 18px;
+  z-index: 2;
+}
+
+.hero_img :global(.control-dots .dot) {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 1;
+}
+
+.hero_img :global(.control-dots .dot.selected) {
+  background: var(--primary-color);
 }
 
 .hero_img :global(.control-arrow) {
@@ -18,7 +42,7 @@
 
 .hero_img :global(.control-arrow:hover) {
   opacity: 1;
-  background: rgba(0, 0, 0, 0.15) !important;
+  background: rgba(11, 18, 32, 0.2) !important;
 }
 
 .hero_img__fadeBottom {
@@ -26,11 +50,11 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: clamp(80px, 18vw, 180px);
+  height: clamp(64px, 14vw, 140px);
   background: linear-gradient(
     180deg,
-    rgba(234, 237, 237, 0) 0%,
-    rgba(234, 237, 237, 0.75) 55%,
+    rgba(243, 245, 248, 0) 0%,
+    rgba(243, 245, 248, 0.85) 55%,
     var(--page-bg) 100%
   );
   pointer-events: none;
@@ -39,14 +63,18 @@
 
 @media screen and (max-width: 576px) {
   .hero_img :global(.carousel .slide img) {
-    height: 190px;
+    height: 170px;
   }
 
   .hero_img :global(.control-arrow) {
     display: none;
   }
 
+  .hero_img :global(.control-dots) {
+    bottom: 10px;
+  }
+
   .hero_img__fadeBottom {
-    height: 70px;
+    height: 56px;
   }
 }

@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import Layout from "../../Components/LayOut/LayOut";
 import { db } from "../../Utility/firebase";
-import { DataContext } from "../../Components/DataProvider/DataProvider";
+import { DataContext } from "../../Components/DataProvider/DataContext";
 import classes from "./Orders.module.css";
 
 import ProductCard from "../../Components/Product/ProductCard";
@@ -12,27 +12,28 @@ function Orders() {
   const [orders, setOrders] = useState([]);
   const [{ user }] = useContext(DataContext);
   const location = useLocation();
-  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [dismissedMessageKey, setDismissedMessageKey] = useState(null);
+  const successMessage = location.state?.message;
+  const showSuccessMessage = Boolean(
+    successMessage && dismissedMessageKey !== location.key
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
-    if (location.state?.message) {
-      setShowSuccessMessage(true);
-      const timer = setTimeout(() => {
-        setShowSuccessMessage(false);
-      }, 5000);
-      return () => clearTimeout(timer);
-    }
-  }, [location]);
+    if (!successMessage) return undefined;
+
+    const timer = setTimeout(() => {
+      setDismissedMessageKey(location.key);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [successMessage, location.key]);
 
   useEffect(() => {
-    if (!user) {
-      setOrders([]);
-      return;
-    }
+    if (!user) return undefined;
 
     const ordersQuery = query(
       collection(db, "users", user.uid, "orders"),

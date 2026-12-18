@@ -7,26 +7,34 @@ import Classes from "./ProductDetail.module.css";
 import { fetchProductById } from "../../Api/products";
 
 function ProductDetail() {
-  const [product, setProduct] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
   const { productId } = useParams();
+  const [product, setProduct] = useState(null);
+  const [loadedProductId, setLoadedProductId] = useState(null);
+  const isLoading = loadedProductId !== productId;
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
-    setIsLoading(true);
+    let ignore = false;
+
     fetchProductById(productId)
       .then((mapped) => {
+        if (ignore) return;
         setProduct(mapped);
-        setIsLoading(false);
+        setLoadedProductId(productId);
       })
       .catch((err) => {
+        if (ignore) return;
         console.log(err);
         setProduct(null);
-        setIsLoading(false);
+        setLoadedProductId(productId);
       });
+
+    return () => {
+      ignore = true;
+    };
   }, [productId]);
 
   return (

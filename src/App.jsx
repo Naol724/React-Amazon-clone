@@ -1,6 +1,6 @@
 import React, { useEffect, useContext } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { DataContext } from './Components/DataProvider/DataProvider';
+import { DataContext } from './Components/DataProvider/DataContext';
 import Routing from './Router';
 import { Type } from './Utility/action.Type';
 import { auth } from './Utility/firebase';

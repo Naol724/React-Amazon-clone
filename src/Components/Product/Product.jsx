@@ -9,8 +9,6 @@ function Product() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setIsLoading(true);
-
     fetchAllProducts(48)
       .then((mapped) => {
         setProducts(mapped);

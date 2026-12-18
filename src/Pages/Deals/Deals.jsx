@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import Layout from "../../Components/LayOut/LayOut";
 import Loader from "../../Components/Loader/Loader";
-import { DataContext } from "../../Components/DataProvider/DataProvider";
+import { DataContext } from "../../Components/DataProvider/DataContext";
 import { Type } from "../../Utility/action.Type";
 import { fetchAllProducts } from "../../Api/products";
 import classes from "./Deals.module.css";
@@ -30,7 +30,6 @@ function Deals() {
   };
 
   useEffect(() => {
-    setIsLoading(true);
     fetchAllProducts(40)
       .then((products) => {
         const dealsData = products.map((product) => {

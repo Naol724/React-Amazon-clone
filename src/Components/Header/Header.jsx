@@ -1,13 +1,20 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Classes from "./Header.module.css";
 import { Link, useNavigate } from "react-router-dom";
-import { SlLocationPin } from "react-icons/sl";
-import { BsSearch } from "react-icons/bs";
-import { BiCart } from "react-icons/bi";
-import { HiOutlineMenu, HiX } from "react-icons/hi";
+import {
+  FiChevronRight,
+  FiMapPin,
+  FiMenu,
+  FiPackage,
+  FiSearch,
+  FiShoppingBag,
+  FiUser,
+  FiX,
+} from "react-icons/fi";
 import LowerHeader from "./LowerHeader";
-import { DataContext } from "../DataProvider/DataProvider";
+import { DataContext } from "../DataProvider/DataContext";
 import { auth } from "../../Utility/firebase";
+import { categoryLinks, searchCategories, utilityLinks } from "./navData";
 
 const Header = () => {
   const [{ user, basket }] = useContext(DataContext);
@@ -15,11 +22,40 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [searchCategory, setSearchCategory] = useState("");
+  const [isScrolled, setIsScrolled] = useState(
+    () => typeof window !== "undefined" && window.scrollY > 10
+  );
   const navigate = useNavigate();
 
-  const totalItem = basket?.reduce((amount, item) => {
-    return item.amount + amount;
+  const totalItem = (basket ?? []).reduce((amount, item) => {
+    return amount + (item.amount ?? 0);
   }, 0);
+
+  const cartCountLabel = totalItem > 99 ? "99+" : totalItem;
+  const userName = user?.email?.split("@")[0] || "there";
+
+  useEffect(() => {
+    const updateScrolled = () => setIsScrolled(window.scrollY > 10);
+
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen);
@@ -34,6 +70,7 @@ const Header = () => {
   const handleSignOut = () => {
     auth.signOut();
     setMobileMenuOpen(false);
+    setSearchOpen(false);
   };
 
   const handleSearch = (e) => {
@@ -61,7 +98,9 @@ const Header = () => {
   };
 
   return (
-    <section className={Classes.fixed}>
+    <section
+      className={`${Classes.fixed} ${isScrolled ? Classes.is_scrolled : ""}`}
+    >
       <a href="#main-content" className={Classes.skip_link}>
         Skip to main content
       </a>
@@ -72,8 +111,9 @@ const Header = () => {
             onClick={toggleMobileMenu}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
-            {mobileMenuOpen ? <HiX size={22} /> : <HiOutlineMenu size={22} />}
+            {mobileMenuOpen ? <FiX size={21} /> : <FiMenu size={21} />}
             <span className={Classes.menu_label}>Menu</span>
           </button>
 
@@ -87,11 +127,14 @@ const Header = () => {
               <span className={Classes.brand_mark} aria-hidden="true">
                 N
               </span>
-              <span className={Classes.brand_name}>NEXORA</span>
+              <span className={Classes.brand_text}>
+                <span className={Classes.brand_name}>NEXORA</span>
+                <span className={Classes.brand_tagline}>Modern commerce</span>
+              </span>
             </Link>
 
             <div className={Classes.delivery} title="Delivery location">
-              <SlLocationPin size={16} aria-hidden="true" />
+              <FiMapPin size={17} aria-hidden="true" />
               <div>
                 <p>Deliver to</p>
                 <span>Ethiopia</span>
@@ -113,12 +156,11 @@ const Header = () => {
               value={searchCategory}
               onChange={(e) => setSearchCategory(e.target.value)}
             >
-              <option value="">All</option>
-              <option value="smartphones">Smartphones</option>
-              <option value="laptops">Laptops</option>
-              <option value="mens-shirts">Men&apos;s Shirts</option>
-              <option value="womens-dresses">Women&apos;s Dresses</option>
-              <option value="furniture">Furniture</option>
+              {searchCategories.map((category) => (
+                <option key={category.value || "all"} value={category.value}>
+                  {category.label}
+                </option>
+              ))}
             </select>
             <label htmlFor="desktop-search" className="sr-only">
               Search products
@@ -126,14 +168,14 @@ const Header = () => {
             <input
               id="desktop-search"
               type="search"
-              placeholder="Search NEXORA"
+              placeholder="Search phones, laptops, fashion and more"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className={Classes.search_input}
               autoComplete="off"
             />
             <button type="submit" className={Classes.search_btn} aria-label="Search">
-              <BsSearch size={18} />
+              <FiSearch size={19} />
             </button>
           </form>
 
@@ -142,15 +184,19 @@ const Header = () => {
             onClick={toggleSearch}
             aria-label={searchOpen ? "Close search" : "Open search"}
             aria-expanded={searchOpen}
+            aria-controls="mobile-search"
           >
-            <BsSearch size={20} />
+            <FiSearch size={21} />
           </button>
 
           <div className={Classes.order_container}>
             {user ? (
               <div className={Classes.account_link}>
-                <div>
-                  <p>Hello, {user?.email?.split("@")[0]}</p>
+                <span className={Classes.action_icon} aria-hidden="true">
+                  <FiUser size={19} />
+                </span>
+                <div className={Classes.action_copy}>
+                  <p>Hello, {userName}</p>
                   <button
                     type="button"
                     className={Classes.sign_out_text}
@@ -162,7 +208,10 @@ const Header = () => {
               </div>
             ) : (
               <Link to="/auth" className={Classes.account_link}>
-                <div>
+                <span className={Classes.action_icon} aria-hidden="true">
+                  <FiUser size={19} />
+                </span>
+                <div className={Classes.action_copy}>
                   <p>Hello, sign in</p>
                   <span>Account</span>
                 </div>
@@ -170,22 +219,31 @@ const Header = () => {
             )}
 
             <Link to="/orders" className={Classes.orders_link}>
-              <div>
+              <span className={Classes.action_icon} aria-hidden="true">
+                <FiPackage size={19} />
+              </span>
+              <div className={Classes.action_copy}>
                 <p>Returns</p>
                 <span>& Orders</span>
               </div>
             </Link>
 
-            <Link to="/cart" className={Classes.cart} aria-label={`Cart, ${totalItem} items`}>
-              <BiCart size={30} aria-hidden="true" />
-              <span className={Classes.cart_count}>{totalItem}</span>
+            <Link
+              to="/cart"
+              className={Classes.cart}
+              aria-label={`Cart, ${totalItem} items`}
+            >
+              <span className={Classes.cart_icon_wrap} aria-hidden="true">
+                <FiShoppingBag size={23} />
+                <span className={Classes.cart_count}>{cartCountLabel}</span>
+              </span>
               <span className={Classes.cart_text}>Cart</span>
             </Link>
           </div>
         </div>
 
         {searchOpen && (
-          <div className={Classes.mobile_search}>
+          <div className={Classes.mobile_search} id="mobile-search">
             <form className={Classes.search} onSubmit={handleSearch} role="search">
               <select
                 className={Classes.search_category}
@@ -193,12 +251,11 @@ const Header = () => {
                 onChange={(e) => setSearchCategory(e.target.value)}
                 aria-label="Search category"
               >
-                <option value="">All</option>
-                <option value="smartphones">Smartphones</option>
-                <option value="laptops">Laptops</option>
-                <option value="mens-shirts">Men&apos;s Shirts</option>
-                <option value="womens-dresses">Women&apos;s Dresses</option>
-                <option value="furniture">Furniture</option>
+                {searchCategories.map((category) => (
+                  <option key={category.value || "all"} value={category.value}>
+                    {category.label}
+                  </option>
+                ))}
               </select>
               <input
                 type="search"
@@ -210,21 +267,24 @@ const Header = () => {
                 aria-label="Search products"
               />
               <button type="submit" className={Classes.search_btn} aria-label="Search">
-                <BsSearch size={18} />
+                <FiSearch size={18} />
               </button>
             </form>
           </div>
         )}
 
         {mobileMenuOpen && (
-          <div className={Classes.mobile_menu} role="dialog" aria-label="Navigation menu">
+          <div
+            className={Classes.mobile_menu}
+            id="mobile-navigation"
+            role="dialog"
+            aria-label="Navigation menu"
+          >
             <div className={Classes.mobile_menu_content}>
               <div className={Classes.mobile_user_info}>
                 {user ? (
                   <div>
-                    <p className={Classes.user_greeting}>
-                      Hello, {user?.email?.split("@")[0]}
-                    </p>
+                    <p className={Classes.user_greeting}>Hello, {userName}</p>
                     <button onClick={handleSignOut} className={Classes.sign_out_btn}>
                       Sign Out
                     </button>
@@ -243,66 +303,41 @@ const Header = () => {
 
               <nav className={Classes.mobile_menu_links} aria-label="Mobile">
                 <p className={Classes.mobile_section_label}>Shop</p>
-                <Link
-                  to="/category/smartphones"
-                  onClick={handleMobileLinkClick}
-                  className={Classes.mobile_link}
-                >
-                  <span>Smartphones</span>
-                </Link>
-                <Link
-                  to="/category/laptops"
-                  onClick={handleMobileLinkClick}
-                  className={Classes.mobile_link}
-                >
-                  <span>Laptops</span>
-                </Link>
-                <Link
-                  to="/category/mens-shirts"
-                  onClick={handleMobileLinkClick}
-                  className={Classes.mobile_link}
-                >
-                  <span>Men&apos;s Shirts</span>
-                </Link>
-                <Link
-                  to="/category/womens-dresses"
-                  onClick={handleMobileLinkClick}
-                  className={Classes.mobile_link}
-                >
-                  <span>Women&apos;s Dresses</span>
-                </Link>
-                <Link
-                  to="/category/furniture"
-                  onClick={handleMobileLinkClick}
-                  className={Classes.mobile_link}
-                >
-                  <span>Furniture</span>
-                </Link>
+                {categoryLinks.map((category) => (
+                  <Link
+                    key={category.path}
+                    to={category.path}
+                    onClick={handleMobileLinkClick}
+                    className={Classes.mobile_link}
+                  >
+                    <span>{category.name}</span>
+                    <FiChevronRight className={Classes.mobile_link_icon} aria-hidden="true" />
+                  </Link>
+                ))}
 
                 <p className={Classes.mobile_section_label}>Explore</p>
-                <Link
-                  to="/category/deals"
-                  onClick={handleMobileLinkClick}
-                  className={Classes.mobile_link}
-                >
-                  <span>Today&apos;s Deals</span>
-                </Link>
-                <Link to="/gift-cards" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
-                  <span>Gift Cards</span>
-                </Link>
-                <Link to="/registry" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
-                  <span>Registry</span>
-                </Link>
-                <Link to="/sell" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
-                  <span>Sell on NEXORA</span>
-                </Link>
+                {utilityLinks.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={handleMobileLinkClick}
+                    className={`${Classes.mobile_link} ${
+                      item.highlight ? Classes.mobile_link_highlight : ""
+                    }`}
+                  >
+                    <span>{item.name}</span>
+                    <FiChevronRight className={Classes.mobile_link_icon} aria-hidden="true" />
+                  </Link>
+                ))}
 
                 <p className={Classes.mobile_section_label}>Account</p>
                 <Link to="/orders" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
                   <span>Your Orders</span>
+                  <FiChevronRight className={Classes.mobile_link_icon} aria-hidden="true" />
                 </Link>
                 <Link to="/cart" onClick={handleMobileLinkClick} className={Classes.mobile_link}>
                   <span>Your Cart ({totalItem})</span>
+                  <FiChevronRight className={Classes.mobile_link_icon} aria-hidden="true" />
                 </Link>
                 <Link
                   to="/customer-service"
@@ -310,6 +345,7 @@ const Header = () => {
                   className={Classes.mobile_link}
                 >
                   <span>Customer Service</span>
+                  <FiChevronRight className={Classes.mobile_link_icon} aria-hidden="true" />
                 </Link>
               </nav>
             </div>

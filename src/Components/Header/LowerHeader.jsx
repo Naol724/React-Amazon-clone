@@ -1,23 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
-import MenuIcon from "@mui/icons-material/Menu";
+import { Link, NavLink } from "react-router-dom";
+import { FiChevronDown, FiGrid } from "react-icons/fi";
 import Classes from "./Header.module.css";
-
-const categories = [
-  { name: "Smartphones", path: "/category/smartphones" },
-  { name: "Laptops", path: "/category/laptops" },
-  { name: "Men's Shirts", path: "/category/mens-shirts" },
-  { name: "Women's Dresses", path: "/category/womens-dresses" },
-  { name: "Furniture", path: "/category/furniture" },
-];
-
-const menuItems = [
-  { name: "Today's Deals", path: "/category/deals" },
-  { name: "Customer Service", path: "/customer-service" },
-  { name: "Registry", path: "/registry" },
-  { name: "Gift Cards", path: "/gift-cards" },
-  { name: "Sell", path: "/sell" },
-];
+import { categoryLinks, utilityLinks } from "./navData";
 
 const LowerHeader = () => {
   const [allOpen, setAllOpen] = useState(false);
@@ -41,7 +26,7 @@ const LowerHeader = () => {
   }, []);
 
   return (
-    <div className={Classes.lower_container}>
+    <nav className={Classes.lower_container} aria-label="Primary">
       <ul>
         <li className={Classes.all_menu_wrap} ref={menuRef}>
           <button
@@ -50,36 +35,49 @@ const LowerHeader = () => {
             onClick={() => setAllOpen((open) => !open)}
             aria-expanded={allOpen}
             aria-haspopup="true"
+            aria-controls="category-menu"
           >
-            <MenuIcon fontSize="small" />
+            <FiGrid size={16} aria-hidden="true" />
             <span>Shop</span>
+            <FiChevronDown
+              size={15}
+              className={`${Classes.chevron} ${allOpen ? Classes.chevron_open : ""}`}
+              aria-hidden="true"
+            />
           </button>
           {allOpen && (
-            <div className={Classes.all_dropdown} role="menu">
+            <div className={Classes.all_dropdown} id="category-menu" role="menu">
               <p className={Classes.dropdown_title}>Categories</p>
-              {categories.map((cat) => (
+              {categoryLinks.map((category) => (
                 <Link
-                  key={cat.path}
-                  to={cat.path}
+                  key={category.path}
+                  to={category.path}
                   className={Classes.dropdown_link}
                   role="menuitem"
                   onClick={() => setAllOpen(false)}
                 >
-                  {cat.name}
+                  {category.name}
                 </Link>
               ))}
             </div>
           )}
         </li>
-        {menuItems.map((item) => (
+        {utilityLinks.map((item) => (
           <li key={item.path} className={Classes.nav_item}>
-            <Link to={item.path} className={Classes.nav_link}>
+            <NavLink
+              to={item.path}
+              className={({ isActive }) =>
+                `${Classes.nav_link} ${
+                  item.highlight ? Classes.nav_link_highlight : ""
+                } ${isActive ? Classes.active : ""}`
+              }
+            >
               <span className={Classes.nav_text}>{item.name}</span>
-            </Link>
+            </NavLink>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 };
 

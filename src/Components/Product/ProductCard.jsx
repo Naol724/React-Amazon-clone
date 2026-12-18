@@ -3,7 +3,7 @@ import Rating from "@mui/material/Rating";
 import CurrencyFormat from "../CurrencyFormat/CurrencyFormat";
 import Classes from "./Product.module.css";
 import { Link, useNavigate } from "react-router-dom";
-import { DataContext } from "../DataProvider/DataProvider";
+import { DataContext } from "../DataProvider/DataContext";
 import { Type } from "../../Utility/action.Type";
 
 function ProductCard({
@@ -14,13 +14,14 @@ function ProductCard({
   detail,
   renderBuyNow,
 }) {
+  const [, dispatch] = useContext(DataContext);
+  const navigate = useNavigate();
+
   if (!product) {
     return null;
   }
 
   const { id, image, title, rating, price, description } = product;
-  const [, dispatch] = useContext(DataContext);
-  const navigate = useNavigate();
 
   const addToCart = () => {
     dispatch({

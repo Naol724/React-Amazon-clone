@@ -1,12 +1,12 @@
-import React, {createContext, useReducer } from 'react'
+import React, { useReducer } from "react";
+import { DataContext } from "./DataContext";
 
-export const DataContext = createContext();
-
+export { DataContext };
 
 export const DataProvider = ({ children, reducer, initialState }) => {
-return (
+  return (
     <DataContext.Provider value={useReducer(reducer, initialState)}>
-        {children}
+      {children}
     </DataContext.Provider>
-);
+  );
 };

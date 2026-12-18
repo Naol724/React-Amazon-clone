@@ -10,7 +10,7 @@ import {
   getRedirectResult,
 } from 'firebase/auth'
 import { ClipLoader } from 'react-spinners'
-import { DataContext } from "../../Components/DataProvider/DataProvider"
+import { DataContext } from "../../Components/DataProvider/DataContext"
 import { Type } from '../../Utility/action.Type';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

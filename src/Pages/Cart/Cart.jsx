@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from 'react'
 import LayOut from '../../Components/LayOut/LayOut';
-import { DataContext } from '../../Components/DataProvider/DataProvider';
+import { DataContext } from '../../Components/DataProvider/DataContext';
 import ProductCard from '../../Components/Product/ProductCard'
 import CurrencyFormat from '../../Components/CurrencyFormat/CurrencyFormat';
 import { Link } from 'react-router-dom'

@@ -1,7 +1,7 @@
 import React, { useContext, useState, useEffect } from 'react';
 import Classes from './Payment.module.css';
 import LayOut from '../../Components/LayOut/LayOut';
-import { DataContext } from '../../Components/DataProvider/DataProvider';
+import { DataContext } from '../../Components/DataProvider/DataContext';
 import ProductCard from '../../Components/Product/ProductCard';
 import { useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
 import CurrencyFormat from '../../Components/CurrencyFormat/CurrencyFormat';

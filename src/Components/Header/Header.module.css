@@ -68,13 +68,16 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: white;
   cursor: pointer;
+  touch-action: manipulation;
   padding: 9px 11px;
+  min-height: 44px;
   border-radius: 12px;
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
     transform var(--transition-fast);
   align-items: center;
+  justify-content: center;
   gap: 7px;
   font-weight: 800;
   font-size: 13px;
@@ -409,6 +412,7 @@
   position: relative;
   display: flex !important;
   align-items: center;
+  touch-action: manipulation;
   gap: 9px;
   padding: 6px 10px !important;
 }
@@ -468,10 +472,11 @@
   animation: fadeInUp 0.25s ease;
   max-height: calc(100vh - 76px);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .mobile_menu_content {
-  padding: 10px 14px 30px;
+  padding: 10px 14px max(30px, env(safe-area-inset-bottom, 0px));
 }
 
 .mobile_user_info {
@@ -556,6 +561,7 @@
 .mobile_link {
   color: white !important;
   text-decoration: none;
+  touch-action: manipulation;
   padding: 13px 10px;
   border-radius: 13px;
   transition:
@@ -766,8 +772,8 @@
 }
 
 @media screen and (max-width: 1024px) {
-  .account_link,
-  .orders_link,
+  .order_container .account_link,
+  .order_container .orders_link,
   .desktop_search,
   .lower_container {
     display: none;
@@ -818,6 +824,8 @@
   .header_container {
     min-height: 60px;
     padding: 6px 10px;
+    padding-left: max(10px, env(safe-area-inset-left, 0px));
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
     gap: 7px;
   }
 

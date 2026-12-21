@@ -3,7 +3,6 @@ import Classes from "./Header.module.css";
 import { Link, useNavigate } from "react-router-dom";
 import {
   FiChevronRight,
-  FiMapPin,
   FiMenu,
   FiPackage,
   FiSearch,
@@ -12,6 +11,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import LowerHeader from "./LowerHeader";
+import NexoraMark from "../NexoraMark";
 import { DataContext } from "../DataProvider/DataContext";
 import { auth } from "../../Utility/firebase";
 import { categoryLinks, searchCategories, utilityLinks } from "./navData";
@@ -124,22 +124,9 @@ const Header = () => {
               aria-label="NEXORA home"
               className={Classes.brand}
             >
-              <span className={Classes.brand_mark} aria-hidden="true">
-                N
-              </span>
-              <span className={Classes.brand_text}>
-                <span className={Classes.brand_name}>NEXORA</span>
-                <span className={Classes.brand_tagline}>Modern commerce</span>
-              </span>
+              <NexoraMark className={Classes.brand_mark} />
+              <span className={Classes.brand_name}>NEXORA</span>
             </Link>
-
-            <div className={Classes.delivery} title="Delivery location">
-              <FiMapPin size={17} aria-hidden="true" />
-              <div>
-                <p>Deliver to</p>
-                <span>Ethiopia</span>
-              </div>
-            </div>
           </div>
 
           <form

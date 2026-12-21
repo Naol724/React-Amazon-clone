@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { FiChevronDown, FiGrid } from "react-icons/fi";
 import Classes from "./Header.module.css";
 import { categoryLinks, utilityLinks } from "./navData";
@@ -7,6 +7,7 @@ import { categoryLinks, utilityLinks } from "./navData";
 const LowerHeader = () => {
   const [allOpen, setAllOpen] = useState(false);
   const menuRef = useRef(null);
+  const { hash } = useLocation();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -71,11 +72,15 @@ const LowerHeader = () => {
           <li key={item.path} className={Classes.nav_item}>
             <NavLink
               to={item.path}
-              className={({ isActive }) =>
-                `${Classes.nav_link} ${
+              className={({ isActive }) => {
+                const anchorHash = item.path.includes("#")
+                  ? item.path.slice(item.path.indexOf("#"))
+                  : null;
+                const active = item.anchor ? hash === anchorHash : isActive;
+                return `${Classes.nav_link} ${
                   item.highlight ? Classes.nav_link_highlight : ""
-                } ${!item.anchor && isActive ? Classes.active : ""}`
-              }
+                } ${active ? Classes.active : ""}`;
+              }}
             >
               <span className={Classes.nav_text}>{item.name}</span>
             </NavLink>

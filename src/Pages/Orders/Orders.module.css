@@ -1,12 +1,3 @@
-:root{
-    --primary-color: #2dd4bf;
-    --primary-shade: #14b8a6;
-    --border-color: #ddd;
-    --text-color: #333;
-    --light-text: #666;
-    --background-light: #f8f9fa;
-}
-
 .success {
     background-color: #d4edda;
     color: #155724;

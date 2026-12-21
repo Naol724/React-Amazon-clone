@@ -21,7 +21,7 @@ function ProductCard({
     return null;
   }
 
-  const { id, image, title, rating, price, description } = product;
+  const { id, image, title, rating, price, description, brand, discountPercentage } = product;
 
   const addToCart = () => {
     dispatch({
@@ -49,6 +49,11 @@ function ProductCard({
       }`}
     >
       <div className={Classes.image_container}>
+        {discountPercentage > 0 && (
+          <span className={Classes.discount_badge}>
+            -{Math.round(discountPercentage)}%
+          </span>
+        )}
         <Link to={`/products/${id}`}>
           <img src={image} alt={title} className={Classes.img_container} loading="lazy" />
         </Link>
@@ -64,6 +69,8 @@ function ProductCard({
             {description || "No description available"}
           </p>
         )}
+
+        {brand && <span className={Classes.brand}>{brand}</span>}
 
         <div className={Classes.rating}>
           <Rating

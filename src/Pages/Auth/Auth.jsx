@@ -11,6 +11,7 @@ import {
 } from 'firebase/auth'
 import { ClipLoader } from 'react-spinners'
 import { DataContext } from "../../Components/DataProvider/DataContext"
+import NexoraMark from "../../Components/NexoraMark"
 import { Type } from '../../Utility/action.Type';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -188,9 +189,7 @@ function Auth() {
   return (
     <section className={Classes.login}>
       <Link to="/" aria-label="NEXORA home" className={Classes.logo_link}>
-        <span className={Classes.brand_mark} aria-hidden="true">
-          N
-        </span>
+        <NexoraMark className={Classes.brand_mark} />
         <span className={Classes.brand_word}>NEXORA</span>
       </Link>
 

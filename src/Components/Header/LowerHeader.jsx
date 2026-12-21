@@ -56,7 +56,12 @@ const LowerHeader = () => {
                   role="menuitem"
                   onClick={() => setAllOpen(false)}
                 >
-                  {category.name}
+                  <span>{category.name}</span>
+                  {category.description && (
+                    <small className={Classes.dropdown_desc}>
+                      {category.description}
+                    </small>
+                  )}
                 </Link>
               ))}
             </div>
@@ -69,7 +74,7 @@ const LowerHeader = () => {
               className={({ isActive }) =>
                 `${Classes.nav_link} ${
                   item.highlight ? Classes.nav_link_highlight : ""
-                } ${isActive ? Classes.active : ""}`
+                } ${!item.anchor && isActive ? Classes.active : ""}`
               }
             >
               <span className={Classes.nav_text}>{item.name}</span>

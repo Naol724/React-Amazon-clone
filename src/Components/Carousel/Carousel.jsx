@@ -1,7 +1,8 @@
-import React from 'react';
-import { Carousel as Slider } from 'react-responsive-carousel';
-import { img } from './img/data';
-import Classes from './Carousel.module.css';
+import React from "react";
+import { Link } from "react-router-dom";
+import { Carousel as Slider } from "react-responsive-carousel";
+import { slides } from "./img/data";
+import Classes from "./Carousel.module.css";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 
 function Carousels() {
@@ -13,17 +14,27 @@ function Carousels() {
         showIndicators={true}
         showThumbs={false}
         showStatus={false}
-        interval={4500}
-        transitionTime={650}
+        interval={5000}
+        transitionTime={700}
         emulateTouch={true}
+        swipeable={true}
+        dynamicHeight={false}
       >
-        {img.map((imageItemLink, index) => (
-          <div key={imageItemLink} className={Classes.slide}>
+        {slides.map((slide, index) => (
+          <div key={slide.image} className={Classes.slide}>
             <img
-              src={imageItemLink}
-              alt={`NEXORA featured collection ${index + 1}`}
+              src={slide.image}
+              alt={`${slide.title} - NEXORA featured collection`}
               loading={index === 0 ? "eager" : "lazy"}
             />
+            <div className={Classes.slide_overlay}>
+              <span className={Classes.slide_eyebrow}>{slide.eyebrow}</span>
+              <h2 className={Classes.slide_title}>{slide.title}</h2>
+              <p className={Classes.slide_subtitle}>{slide.subtitle}</p>
+              <Link to={slide.path} className={Classes.slide_cta}>
+                {slide.cta}
+              </Link>
+            </div>
           </div>
         ))}
       </Slider>

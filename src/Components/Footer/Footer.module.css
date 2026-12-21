@@ -110,14 +110,9 @@
 .brand_mark {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(145deg, #5eead4, #0d9488);
-  color: var(--brand-ink);
-  font-family: var(--font-display);
-  font-weight: 800;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px rgba(103, 232, 249, 0.18));
 }
 
 .brand_name {

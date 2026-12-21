@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Landing from './Pages/Landing/Landing';
 import Auth from './Pages/Auth/Auth';
 import Payment from './Pages/Payment/Payment';
@@ -36,9 +36,25 @@ const stripePromise = loadStripe(stripePublishableKey);
 console.log("Stripe key loaded:", import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY?.substring(0, 20) + "...");
 
 
+function ScrollToHash() {
+  const { hash, pathname } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [hash, pathname]);
+
+  return null;
+}
+
 function Routing() {
   return (
     <Router>
+      <ScrollToHash />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/auth" element={<Auth />} />

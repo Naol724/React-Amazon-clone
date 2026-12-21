@@ -17,6 +17,12 @@
   --link-blue: #0f766e;
   --link-blue-hover: #115e59;
   --price-red: #c2410c;
+  --success-color: #16a34a;
+  --danger-color: #dc2626;
+  --accent-color: #2563eb;
+  --background-light: var(--surface-muted);
+  --light-text: var(--text-secondary);
+  --card-shadow: var(--shadow-md);
 
   /* Surfaces */
   --page-bg: #f3f5f8;
@@ -70,10 +76,18 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id],
+[id="new-arrivals"],
+[id="best-sellers"],
+[id="trending"],
+[id="special-offers"] {
+  scroll-margin-top: calc(var(--header-offset) + 18px);
+}
+
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {

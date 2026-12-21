@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube, FaLinkedinIn } from "react-icons/fa";
+import NexoraMark from "../NexoraMark";
 import classes from "./Footer.module.css";
 
 const Footer = () => {
@@ -105,9 +106,7 @@ const Footer = () => {
       <div className={classes.footer_middle}>
         <div className={classes.footer_logo}>
           <Link to="/" aria-label="NEXORA home" className={classes.brand}>
-            <span className={classes.brand_mark} aria-hidden="true">
-              N
-            </span>
+            <NexoraMark className={classes.brand_mark} />
             <span className={classes.brand_name}>NEXORA</span>
           </Link>
         </div>
